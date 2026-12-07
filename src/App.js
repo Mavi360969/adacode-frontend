@@ -30,13 +30,232 @@ const TEXTOS_PADRAO = {
   tituloCapaParte1: 'Sua próxima porta ',
   tituloCapaDestaque: 'já tem alguém',
   tituloCapaParte2: ' segurando ela aberta.',
+  tituloCapaCompleto: '',
   subtituloCapa:
     'A AdaCode conecta mulheres que já atuam em tecnologia, estudantes de programação e profissionais em transição de carreira a vagas com equidade, workshops práticos e troca real de experiências.',
+  tituloSecaoVagas: 'Vagas para começar, migrar ou liderar.',
+  descricaoSecaoVagas: 'Filtre por área, modalidade de trabalho e faixa salarial real.',
+  tituloSecaoWorkshops: 'Aprenda com quem já abriu o caminho.',
+  tituloSecaoApadrinhamento: 'Alguém com poder de decisão ao seu lado.',
+  tituloSecaoComunidade: 'Troca real entre quem constrói a rede.',
+  subtituloComunidade:
+    'Compartilhe vivências reais, dicas de estudo, dúvidas de transição de carreira e conecte-se com outras mulheres da área.',
+  tituloFaixaPilares: 'Três caminhos, uma mesma rede.',
+  tituloPilarVagasHome: 'Vagas com equidade',
+  textoPilarVagasHome:
+    'De estágio e transição de carreira a cargos sêniores com faixas salariais transparentes desde a primeira etapa.',
+  tituloPilarWorkshopsHome: 'Workshops práticos',
+  textoPilarWorkshopsHome:
+    'Portfólio, transição de carreira, negociação e arquitetura com quem vive isso todo dia.',
+  tituloPilarComunidadeHome: 'Fórum & Conexões',
+  textoPilarComunidadeHome:
+    'Espaço aberto para trocar vivências reais, dicas de estudo, conexões e mensagens diretas.',
+  eyebrowVagasRecentes: 'RECÉM-PUBLICADAS',
+  tituloVagasRecentes: 'Vagas da semana',
+  descricaoCitacaoFinal: 'O princípio por trás da rede AdaCode',
+  eyebrowQuemSomos: 'QUEM SOMOS NÓS',
+  tituloQuemSomos: 'Construindo portas reais para mulheres na tecnologia.',
+  textoQuemSomos:
+    'O AdaCode nasceu com um propósito claro: reduzir barreiras de entrada, fortalecer a permanência e ampliar a representatividade de mulheres na área de tecnologia — alinhado ao ODS 5 (Igualdade de Gênero).',
+  eyebrowIdealizacao: 'IDEALIZAÇÃO & IMPORTÂNCIA',
+  tituloIdealizacao: 'Por que criamos este espaço?',
+  textoIdealizacao1:
+    'Muitas mulheres chegam à tecnologia por caminhos diversos: faculdades, cursos intensivos, transição de carreira ou recolocação profissional. Ainda assim, enfrentam processos opacos, falta de indicações e ambientes pouco acolhedores.',
+  textoIdealizacao2:
+    'Aqui reunimos vagas com faixas salariais transparentes, workshops práticos, programas de apadrinhamento e uma comunidade de apoio mútuo para que ninguém caminhe sozinha.',
+  eyebrowPilares: 'NOSSOS PILARES',
+  tituloPilares: 'Como atuamos na prática',
+  textoPilar1:
+    '1. Transparência e equidade: vagas organizadas por área, modalidade e faixa salarial real.',
+  textoPilar2:
+    '2. Troca genuína: fórum para compartilhar vivências reais, dúvidas técnicas e aprendizados de carreira.',
+  textoPilar3:
+    '3. Conexão com propósito: rede entre iniciantes, profissionais em transição e lideranças.',
+  eyebrowAdaLovelace: 'POR QUE ADA LOVELACE?',
+  tituloAdaLovelace: 'Quem foi Ada Lovelace e por que leva o nome dela',
+  textoAda1:
+    'Augusta Ada Byron, Condessa de Lovelace (1815–1852), foi uma matemática e escritora visionária. Em 1843, ao traduzir e anotar os estudos sobre a Máquina Analítica de Charles Babbage, escreveu o que é reconhecido como o primeiro algoritmo pensado para ser executado por uma máquina.',
+  textoAda2:
+    'Mais do que cálculos, Ada compreendeu que uma máquina programável poderia manipular símbolos, criar música e gerar gráficos — antecipando a própria essência do software moderno.',
+  textoAda3:
+    'Homenagear Ada Lovelace é lembrar que a computação nasceu também do olhar criativo e analítico de uma mulher — e que o futuro da tecnologia pertence a todas.',
+  citacaoAda:
+    '“A Máquina Analítica tece padrões algébricos assim como o tear de Jacquard tece flores e folhas.”',
+  legendaAda: 'Ada Lovelace · Pioneira da programação',
   citacaoFinalParte1: '“Mentoras falam com você. Madrinhas falam ',
   citacaoFinalDestaque: 'sobre você',
   citacaoFinalParte2: ' nas salas onde as decisões são tomadas.”',
   rodapeDescricao:
     'Rede de mulheres em tecnologia e liderança. Inspirada em Ada Lovelace e construída para apoiar trajetórias reais na área tech.',
+  eyebrowFaixaPilares: 'O QUE VOCÊ ENCONTRA AQUI',
+  legendaFotoAda: 'Ada Lovelace (1815 – 1852)',
+  linkQuemSomos: 'Quem somos nós & Ada →',
+  eyebrowOportunidades: 'OPORTUNIDADES',
+  eyebrowWorkshops: 'WORKSHOPS',
+  eyebrowApadrinhamento: 'APADRINHAMENTO CORPORATIVO',
+  eyebrowComunidade: 'COMUNIDADE ADACODE',
+  linkExplorar: 'Explorar →',
+  linkAbrirComunidade: 'Abrir comunidade →',
+  ctaFiltrarVagas: 'Filtrar todas as vagas →',
+  labelVagasAbertas: 'Vagas abertas',
+  labelDiscussaoAtiva: 'Discussões ativas',
+  labelWorkshops: 'Workshops',
+  ctaCriarPerfil: 'Criar meu perfil gratuito',
+  citacaoAdaDestaque: '“A imaginação é a faculdade da descoberta, por excelência.”',
+  legendaImagemAda: 'Clique para ler sobre o projeto AdaCode e quem foi Ada Lovelace →',
+};
+
+const obterFotoPerfil = (membra) =>
+  membra?.fotoPerfil || membra?.foto || membra?.avatar || membra?.imagemPerfil || null;
+
+const normalizarNome = (nome) =>
+  (nome || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+
+const chamarAuthApi = async (metodo, rota, rotaLegada, payload) => {
+  const chamar = (caminho) =>
+    metodo === 'get' ? api.get(caminho) : api.post(caminho, payload);
+  try {
+    return await chamar(rota);
+  } catch (erro) {
+    if (erro.response?.status !== 404) throw erro;
+    return chamar(rotaLegada);
+  }
+};
+
+const extrairUsuariaAutenticada = (resposta) => {
+  const usuaria = resposta.data?.usuario || resposta.data?.user || resposta.data;
+  if (!usuaria || typeof usuaria !== 'object' || Array.isArray(usuaria)) return usuaria;
+  return {
+    ...usuaria,
+    nomeCompleto: usuaria.nomeCompleto || usuaria.name || usuaria.nome,
+    papel: String(usuaria.papel || usuaria.role || '').toUpperCase(),
+  };
+};
+
+function TextoEditavelInline({
+  texto,
+  editavel,
+  aoSalvar,
+  elemento: Elemento = 'span',
+  classe = '',
+  multiline = false,
+  style,
+  renderizar,
+}) {
+  const [editando, setEditando] = useState(false);
+  const [rascunho, setRascunho] = useState(texto || '');
+
+  useEffect(() => {
+    setRascunho(texto || '');
+  }, [texto]);
+
+  const salvar = (evento) => {
+    evento.preventDefault();
+    aoSalvar(rascunho);
+    setEditando(false);
+  };
+
+  if (editavel && editando) {
+    return (
+      <form className="inline-copy-editor" onSubmit={salvar}>
+        {multiline ? (
+          <textarea
+            autoFocus
+            rows={3}
+            value={rascunho}
+            onChange={(evento) => setRascunho(evento.target.value)}
+            aria-label="Editar texto do site"
+          />
+        ) : (
+          <input
+            autoFocus
+            value={rascunho}
+            onChange={(evento) => setRascunho(evento.target.value)}
+            aria-label="Editar texto do site"
+          />
+        )}
+        <button type="submit" className="btn-solid" aria-label="Salvar texto">
+          Salvar
+        </button>
+        <button
+          type="button"
+          className="btn-ghost"
+          onClick={() => {
+            setRascunho(texto || '');
+            setEditando(false);
+          }}
+        >
+          Cancelar
+        </button>
+      </form>
+    );
+  }
+
+  return (
+    <div className="inline-copy-wrap">
+      <Elemento className={`inline-copy-text ${classe}`} style={style}>
+        {renderizar ? renderizar(texto) : texto}
+      </Elemento>
+      {editavel && (
+        <button
+          type="button"
+          className="inline-copy-pencil"
+          aria-label="Editar texto"
+          title="Editar texto"
+          onClick={() => setEditando(true)}
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z" />
+          </svg>
+        </button>
+      )}
+    </div>
+  );
+}
+
+const consolidarMembras = (membras) => {
+  const porNome = new Map();
+  membras.forEach((membra) => {
+    const chave = normalizarNome(membra.nomeCompleto);
+    if (!chave) return;
+    const existente = porNome.get(chave);
+    if (!existente) {
+      porNome.set(chave, {
+        ...membra,
+        fotoPerfil: obterFotoPerfil(membra),
+        idsConsolidados: membra.id ? [membra.id] : [],
+      });
+      return;
+    }
+
+    const fotoPreferida = existente.fotoPerfil || obterFotoPerfil(membra);
+    const idsConsolidados = Array.from(
+      new Set([...existente.idsConsolidados, ...(membra.id ? [membra.id] : [])])
+    );
+    porNome.set(chave, {
+      ...membra,
+      ...existente,
+      fotoPerfil: fotoPreferida,
+      idsConsolidados,
+      bio: existente.bio || membra.bio,
+      formacao: existente.formacao || membra.formacao,
+      tituloProfissional: existente.tituloProfissional || membra.tituloProfissional,
+      area: existente.area || membra.area,
+      cidade: existente.cidade || membra.cidade,
+    });
+  });
+  return Array.from(porNome.values());
 };
 
 const VAGAS_EXEMPLO = [
@@ -325,12 +544,19 @@ function App() {
   const [abaAtiva, setAbaAtiva] = useState(
     () => lerStringSegura('adacode_aba_ativa', 'inicio')
   );
+  const [menuAberto, setMenuAberto] = useState(false);
+  const [temaEscuro, setTemaEscuro] = useState(
+    () => lerStringSegura('adacode_tema', 'claro') === 'escuro'
+  );
 
   // Imagem da Ada Lovelace
   const [imagemAda, setImagemAda] = useState(
     () => lerStringSegura('adacode_img_ada')
   );
   const inputImgAdaRef = useRef(null);
+  const [layoutSite, setLayoutSite] = useState(() =>
+    lerStringSegura('adacode_layout', 'padrao')
+  );
 
   // Textos editáveis do site
   const [textosSite, setTextosSite] = useState(() => {
@@ -339,6 +565,8 @@ function App() {
       ? { ...TEXTOS_PADRAO, ...salvos }
       : TEXTOS_PADRAO;
   });
+  const salvarTextoSite = (chave, texto) =>
+    setTextosSite((atual) => ({ ...atual, [chave]: texto }));
 
   // Edição contextual exclusiva da Admin
   const [modoEdicaoAdmin, setModoEdicaoAdmin] = useState(false);
@@ -346,6 +574,9 @@ function App() {
   const [criandoVagaInline, setCriandoVagaInline] = useState(false);
   const [criandoWorkshopInline, setCriandoWorkshopInline] = useState(false);
   const [criandoProgramaInline, setCriandoProgramaInline] = useState(false);
+  const [conteudoEditandoAdmin, setConteudoEditandoAdmin] = useState(null);
+  const [edicaoPostAdmin, setEdicaoPostAdmin] = useState(null);
+  const [avisoAdmin, setAvisoAdmin] = useState('');
 
   // Filtros das Vagas
   const [filtroArea, setFiltroArea] = useState('Todas');
@@ -414,6 +645,15 @@ function App() {
   const [vagasExtrasAdmin, setVagasExtrasAdmin] = useState([]);
   const [workshopsExtrasAdmin, setWorkshopsExtrasAdmin] = useState([]);
   const [programasExtrasAdmin, setProgramasExtrasAdmin] = useState([]);
+  const [vagasEditadasAdmin, setVagasEditadasAdmin] = useState(() =>
+    lerJsonSeguro('adacode_vagas_editadas', {})
+  );
+  const [workshopsEditadosAdmin, setWorkshopsEditadosAdmin] = useState(() =>
+    lerJsonSeguro('adacode_workshops_editados', {})
+  );
+  const [programasEditadosAdmin, setProgramasEditadosAdmin] = useState(() =>
+    lerJsonSeguro('adacode_programas_editados', {})
+  );
 
   // Visita ao perfil de outra membra
   const [perfilVisitado, setPerfilVisitado] = useState(null);
@@ -427,6 +667,7 @@ function App() {
   });
   const [authMensagem, setAuthMensagem] = useState(null);
   const [authCarregando, setAuthCarregando] = useState(false);
+  const tentativaAuthRef = useRef(0);
 
   // Edição do próprio perfil
   const [secaoEditando, setSecaoEditando] = useState(null);
@@ -488,9 +729,10 @@ function App() {
   );
 
   const carregarDadosApi = useCallback(async () => {
-    const [resVagas, resUsuarias] = await Promise.allSettled([
+    const [resVagas, resUsuarias, resTextos] = await Promise.allSettled([
       api.get('/vagas'),
       api.get('/usuarias'),
+      api.get('/configuracoes/site'),
     ]);
     if (
       resVagas.status === 'fulfilled' &&
@@ -504,6 +746,17 @@ function App() {
     ) {
       setUsuariasApi(resUsuarias.value.data);
     }
+    if (
+      resTextos.status === 'fulfilled' &&
+      resTextos.value?.data &&
+      typeof resTextos.value.data === 'object'
+    ) {
+      const { layoutSite: layoutSalvo, ...textosSalvos } = resTextos.value.data;
+      setTextosSite((atual) => ({ ...atual, ...textosSalvos }));
+      if (['padrao', 'compacto', 'amplo'].includes(layoutSalvo)) {
+        setLayoutSite(layoutSalvo);
+      }
+    }
   }, []);
 
   useEffect(() => {
@@ -511,18 +764,88 @@ function App() {
   }, [carregarDadosApi]);
 
   useEffect(() => {
-    if (!usuariaLogada) return;
+    if (!usuariaLogada) {
+      removerItemSeguro('adacode_dados_usuaria');
+      setDadosUsuaria({
+        vagas: [],
+        workshops: [],
+        programas: [],
+        conexoes: [],
+        solicitacoesEnviadas: [],
+        solicitacoesRecebidas: [],
+        notificacoes: [],
+        dms: {},
+      });
+      return;
+    }
 
     let ativo = true;
-    api
-      .get('/usuarias/me')
+    Promise.allSettled([
+      api.get('/conexoes/estado'),
+      api.get('/candidaturas/minhas'),
+    ]).then(([conexoes, candidaturas]) => {
+      if (!ativo) return;
+
+      setDadosUsuaria((atual) => ({
+        ...atual,
+        ...(conexoes.status === 'fulfilled'
+          ? conexoes.value.data
+          : {}),
+        ...(candidaturas.status === 'fulfilled'
+          ? { vagas: candidaturas.value.data }
+          : {}),
+      }));
+    });
+
+    return () => {
+      ativo = false;
+    };
+  }, [usuariaLogada]);
+
+  useEffect(() => {
+    if (!usuariaLogada || !chatDockAberto) return;
+    const conexoes = dadosUsuaria.conexoes || [];
+    if (conexoes.length === 0) return;
+    let ativo = true;
+    Promise.allSettled(
+      conexoes.map((conexao) => api.get(`/mensagens/${conexao.id}`))
+    ).then((respostas) => {
+      if (!ativo) return;
+      setDadosUsuaria((atual) => {
+        const dms = { ...(atual.dms || {}) };
+        respostas.forEach((resposta, index) => {
+          if (resposta.status === 'fulfilled' && Array.isArray(resposta.value.data)) {
+            dms[conexoes[index].id] = resposta.value.data;
+          }
+        });
+        return { ...atual, dms };
+      });
+    });
+
+    return () => {
+      ativo = false;
+    };
+  }, [usuariaLogada, chatDockAberto, dadosUsuaria.conexoes]);
+
+  useEffect(() => {
+    let ativo = true;
+    const tentativaAtual = tentativaAuthRef.current;
+    chamarAuthApi('get', '/auth/me', '/usuarias/me')
       .then((resposta) => {
-        if (ativo && resposta.data?.id) {
-          setUsuariaLogada(resposta.data);
+        const usuaria = extrairUsuariaAutenticada(resposta);
+        if (ativo && tentativaAtual === tentativaAuthRef.current && usuaria?.id) {
+          setUsuariaLogada(usuaria);
         }
       })
-      .catch(() => {
-        if (ativo) setUsuariaLogada(null);
+      .catch((erro) => {
+        const naoAutenticada = [401, 403].includes(erro.response?.status);
+        if (
+          ativo &&
+          tentativaAtual === tentativaAuthRef.current &&
+          naoAutenticada
+        ) {
+          setUsuariaLogada(null);
+        }
       });
 
     return () => {
@@ -536,8 +859,14 @@ function App() {
 
   useEffect(() => {
     salvarJsonSeguro('adacode_textos', textosSite);
-    persistirNoBanco('/configuracoes/site', textosSite);
-  }, [textosSite]);
+    persistirNoBanco('/configuracoes/site', { ...textosSite, layoutSite });
+  }, [textosSite, layoutSite]);
+
+  useEffect(() => {
+    salvarJsonSeguro('adacode_vagas_editadas', vagasEditadasAdmin);
+    salvarJsonSeguro('adacode_workshops_editados', workshopsEditadosAdmin);
+    salvarJsonSeguro('adacode_programas_editados', programasEditadosAdmin);
+  }, [vagasEditadasAdmin, workshopsEditadosAdmin, programasEditadosAdmin]);
 
   useEffect(() => {
     if (imagemAda) {
@@ -545,6 +874,14 @@ function App() {
       persistirNoBanco('/configuracoes/imagem-ada', { imagemAda });
     }
   }, [imagemAda]);
+
+  useEffect(() => {
+    salvarStringSegura('adacode_layout', layoutSite);
+  }, [layoutSite]);
+
+  useEffect(() => {
+    salvarStringSegura('adacode_tema', temaEscuro ? 'escuro' : 'claro');
+  }, [temaEscuro]);
 
   useEffect(() => {
     salvarJsonSeguro('adacode_forum', topicos);
@@ -570,13 +907,33 @@ function App() {
     }
   }, [usuariaLogada, dadosUsuaria]);
 
-  const todasVagas = [...vagasExtrasAdmin, ...vagasApi, ...VAGAS_EXEMPLO];
-  const todosWorkshops = [...workshopsExtrasAdmin, ...WORKSHOPS_EXEMPLO];
-  const todosProgramas = [...programasExtrasAdmin, ...PROGRAMAS_EXEMPLO];
+  const todasVagas = [...vagasExtrasAdmin, ...vagasApi, ...VAGAS_EXEMPLO].map((vaga) => ({
+    ...vaga,
+    ...(vagasEditadasAdmin[vaga.id] || {}),
+  }));
+  const todosWorkshops = [...workshopsExtrasAdmin, ...WORKSHOPS_EXEMPLO].map((workshop) => ({
+    ...workshop,
+    ...(workshopsEditadosAdmin[workshop.id] || {}),
+  }));
+  const todosProgramas = [...programasExtrasAdmin, ...PROGRAMAS_EXEMPLO].map((programa) => ({
+    ...programa,
+    ...(programasEditadosAdmin[programa.id] || {}),
+  }));
 
-  const todasMembras = [...usuariasApi, ...MEMBRAS_EXEMPLO].filter(
-    (m) => m.email?.toLowerCase() !== usuariaLogada?.email?.toLowerCase()
+  const todasMembras = consolidarMembras([...usuariasApi, ...MEMBRAS_EXEMPLO]).filter(
+    (m) =>
+      !usuariaLogada?.email ||
+      m.email?.toLowerCase() !== usuariaLogada.email.toLowerCase()
   );
+  const fotoDaAutora = (post) =>
+    post.fotoAutora ||
+    obterFotoPerfil(
+      todasMembras.find(
+        (membra) =>
+          membra.idsConsolidados.includes(post.autoraId) ||
+          membra.nomeCompleto === post.autora
+      )
+    );
 
   const extrairValorSalario = (vaga) => {
     if (vaga.salarioNumerico) return vaga.salarioNumerico;
@@ -653,6 +1010,9 @@ function App() {
             `Inscrição cancelada no workshop "${item.titulo}" (removido do calendário).`
           );
         }
+        if (categoria === 'vagas') {
+          api.delete(`/candidaturas/${encodeURIComponent(item.id)}`).catch(() => {});
+        }
         return { ...prev, [categoria]: listaAtual.filter((i) => i.id !== item.id) };
       }
 
@@ -672,6 +1032,9 @@ function App() {
               dataCandidatura: new Date().toLocaleDateString('pt-BR'),
             }
           : item;
+      if (categoria === 'vagas') {
+        api.post('/candidaturas', itemComStatus).catch(() => {});
+      }
       return { ...prev, [categoria]: [...listaAtual, itemComStatus] };
     });
   };
@@ -696,9 +1059,10 @@ function App() {
   // ============================================================================
   const statusConexaoCom = (membraId) => {
     if (!usuariaLogada) return 'NENHUM';
-    if ((dadosUsuaria.conexoes || []).some((c) => c.id === membraId)) return 'CONECTADA';
-    if ((dadosUsuaria.solicitacoesEnviadas || []).some((s) => s.id === membraId)) return 'PENDENTE';
-    if ((dadosUsuaria.solicitacoesRecebidas || []).some((r) => r.id === membraId)) return 'RECEBIDA';
+    const idsDaMembra = Array.isArray(membraId) ? membraId : [membraId];
+    if ((dadosUsuaria.conexoes || []).some((c) => idsDaMembra.includes(c.id))) return 'CONECTADA';
+    if ((dadosUsuaria.solicitacoesEnviadas || []).some((s) => idsDaMembra.includes(s.id))) return 'PENDENTE';
+    if ((dadosUsuaria.solicitacoesRecebidas || []).some((r) => idsDaMembra.includes(r.id))) return 'RECEBIDA';
     return 'NENHUM';
   };
 
@@ -713,20 +1077,33 @@ function App() {
       return;
     }
 
-    const status = statusConexaoCom(membra.id);
+    const idsDaMembra = membra.idsConsolidados || [membra.id];
+    const conexaoExistente = (dadosUsuaria.conexoes || []).find((c) =>
+      idsDaMembra.includes(c.id)
+    );
+    const solicitacaoEnviada = (dadosUsuaria.solicitacoesEnviadas || []).find((s) =>
+      idsDaMembra.includes(s.id)
+    );
+    const status = conexaoExistente
+      ? 'CONECTADA'
+      : solicitacaoEnviada
+      ? 'PENDENTE'
+      : statusConexaoCom(idsDaMembra);
     if (status === 'CONECTADA') {
+      api.delete(`/conexoes/${conexaoExistente?.id || membra.id}`).catch(() => {});
       setDadosUsuaria((prev) => ({
         ...prev,
-        conexoes: (prev.conexoes || []).filter((c) => c.id !== membra.id),
+        conexoes: (prev.conexoes || []).filter((c) => !idsDaMembra.includes(c.id)),
       }));
       return;
     }
 
     if (status === 'PENDENTE') {
+      api.delete(`/conexoes/${solicitacaoEnviada?.id || membra.id}`).catch(() => {});
       setDadosUsuaria((prev) => ({
         ...prev,
         solicitacoesEnviadas: (prev.solicitacoesEnviadas || []).filter(
-          (s) => s.id !== membra.id
+          (s) => !idsDaMembra.includes(s.id)
         ),
       }));
       return;
@@ -736,10 +1113,12 @@ function App() {
       ...prev,
       solicitacoesEnviadas: [...(prev.solicitacoesEnviadas || []), membra],
     }));
+    api.post(`/conexoes/${membra.id}/solicitacao`).catch(() => {});
     adicionarNotificacao(`Solicitação de conexão enviada para ${membra.nomeCompleto}.`);
   };
 
   const aceitarSolicitacaoConexao = (membra) => {
+    api.post(`/conexoes/${membra.id}/aceitar`).catch(() => {});
     setDadosUsuaria((prev) => ({
       ...prev,
       solicitacoesRecebidas: (prev.solicitacoesRecebidas || []).filter((r) => r.id !== membra.id),
@@ -783,7 +1162,7 @@ function App() {
       autora: usuariaLogada.nomeCompleto || usuariaLogada.email.split('@')[0],
       autoraId: usuariaLogada.id,
       autoraEmail: usuariaLogada.email,
-      fotoAutora: usuariaLogada.fotoPerfil || null,
+      fotoAutora: obterFotoPerfil(usuariaLogada),
       tagMomento: usuariaLogada.momentoCarreira || 'Membra AdaCode',
       categoria: categoriaFinal,
       titulo: novoTopico.titulo.trim(),
@@ -920,20 +1299,43 @@ function App() {
   // ============================================================================
   // MENSAGENS DIRETAS: APENAS BUSCANDO PELO NOME DE QUEM VOCÊ TEM CONEXÃO
   // ============================================================================
-  const conexoesFiltradasPorNome = (dadosUsuaria.conexoes || []).filter(
+  const todasConexoesChat = consolidarMembras(dadosUsuaria.conexoes || []);
+  const conexoesFiltradasPorNome = todasConexoesChat.filter(
     (c) =>
-      buscaConexaoNome.trim().length > 0 &&
-      c.nomeCompleto.toLowerCase().includes(buscaConexaoNome.trim().toLowerCase())
+      !buscaConexaoNome.trim() ||
+      (c.nomeCompleto || '').toLowerCase().includes(buscaConexaoNome.trim().toLowerCase())
   );
+  const mensagensDaConexao = (conexao) => {
+    const ids = conexao.idsConsolidados?.length ? conexao.idsConsolidados : [conexao.id];
+    return Array.from(
+      new Map(
+        ids.flatMap((id) => (dadosUsuaria.dms || {})[id] || []).map((mensagem, index) => [
+          mensagem.id || `${mensagem.dataHora || ''}-${mensagem.hora || ''}-${index}`,
+          mensagem,
+        ])
+      ).values()
+    ).sort((a, b) => {
+      if (!a.dataHora || !b.dataHora) return 0;
+      return new Date(a.dataHora) - new Date(b.dataHora);
+    });
+  };
 
   const enviarMensagemDm = (e) => {
     e.preventDefault();
     if (!textoDm.trim() || !conexaoSelecionadaChat || !usuariaLogada) return;
     const chave = conexaoSelecionadaChat.id;
+    const agora = new Date();
     const novaMsg = {
       id: `dm-${Date.now()}`,
       texto: textoDm.trim(),
-      hora: new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+      hora: agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+      dataHora: agora.toISOString(),
+      remetenteId: usuariaLogada.id,
+      remetenteEmail: usuariaLogada.email,
+      remetenteNome: usuariaLogada.nomeCompleto,
+      remetenteFoto: obterFotoPerfil(usuariaLogada),
+      destinatarioId: conexaoSelecionadaChat.id,
+      destinatarioNome: conexaoSelecionadaChat.nomeCompleto,
     };
 
     setDadosUsuaria((prev) => ({
@@ -943,6 +1345,8 @@ function App() {
         [chave]: [...((prev.dms || {})[chave] || []), novaMsg],
       },
     }));
+    api.post(`/mensagens/${conexaoSelecionadaChat.id}`, novaMsg)
+      .catch(() => {});
     adicionarNotificacao(`Mensagem enviada para ${conexaoSelecionadaChat.nomeCompleto}.`);
     setTextoDm('');
   };
@@ -992,6 +1396,7 @@ function App() {
   const handleSubmitAuth = async (e) => {
     e.preventDefault();
     setAuthMensagem(null);
+    tentativaAuthRef.current += 1;
 
     if (modoAuth === 'cadastro') {
       const erroSenha = validarSenhaForte(formAuth.senha);
@@ -1015,19 +1420,19 @@ function App() {
 
     try {
       if (modoAuth === 'cadastro') {
-        const resposta = await api.post('/usuarias/cadastro', {
+        const resposta = await chamarAuthApi('post', '/auth/cadastro', '/usuarias/cadastro', {
           nomeCompleto: nomeFormatado,
           email: formAuth.email,
           senha: formAuth.senha,
         });
-        setUsuariaLogada(resposta.data);
+        setUsuariaLogada(extrairUsuariaAutenticada(resposta));
         setAbaAtiva('perfil');
       } else {
-        const resposta = await api.post('/usuarias/login', {
+        const resposta = await chamarAuthApi('post', '/auth/login', '/usuarias/login', {
           email: formAuth.email,
           senha: formAuth.senha,
         });
-        setUsuariaLogada(resposta.data);
+        setUsuariaLogada(extrairUsuariaAutenticada(resposta));
         setAbaAtiva('perfil');
       }
     } catch (err) {
@@ -1043,6 +1448,15 @@ function App() {
     } finally {
       setAuthCarregando(false);
     }
+  };
+
+  const handleLogout = () => {
+    chamarAuthApi('post', '/auth/logout', '/usuarias/logout').catch((erro) => {
+      console.error('Falha ao encerrar a sessão:', erro);
+    });
+    setUsuariaLogada(null);
+    setAbaAtiva('inicio');
+    setMenuAberto(false);
   };
 
   // Ações contextuais Admin
@@ -1098,6 +1512,43 @@ function App() {
       descricao: '',
     });
     setCriandoProgramaInline(false);
+  };
+
+  const salvarConteudoAdmin = async (tipo, item) => {
+    const editadosPorTipo = {
+      vaga: [vagasEditadasAdmin, setVagasEditadasAdmin, '/vagas'],
+      workshop: [workshopsEditadosAdmin, setWorkshopsEditadosAdmin, '/workshops'],
+      programa: [programasEditadosAdmin, setProgramasEditadosAdmin, '/programas'],
+    };
+    const [edicoes, definirEdicoes, rota] = editadosPorTipo[tipo];
+    definirEdicoes({ ...edicoes, [item.id]: item });
+    setConteudoEditandoAdmin(null);
+    try {
+      await api.put(`${rota}/${encodeURIComponent(item.id)}`, item);
+      setAvisoAdmin('');
+    } catch (erro) {
+      setAvisoAdmin('A edição foi salva neste navegador, mas não sincronizou com o servidor.');
+      console.error('Falha ao sincronizar edição de conteúdo do site:', erro);
+    }
+  };
+
+  const atualizarCampoAdmin = (campo, valor) => {
+    setConteudoEditandoAdmin((atual) =>
+      atual ? { ...atual, item: { ...atual.item, [campo]: valor } } : atual
+    );
+  };
+
+  const salvarEdicaoPostAdmin = (e, postId) => {
+    e.preventDefault();
+    if (!edicaoPostAdmin?.titulo.trim() || !edicaoPostAdmin?.conteudo.trim()) return;
+    setTopicos((anteriores) =>
+      anteriores.map((post) =>
+        post.id === postId
+          ? { ...post, titulo: edicaoPostAdmin.titulo.trim(), conteudo: edicaoPostAdmin.conteudo.trim() }
+          : post
+      )
+    );
+    setEdicaoPostAdmin(null);
   };
 
   // Helpers de data e calendário real
@@ -1157,10 +1608,10 @@ function App() {
   const solicitacoesRecebidasUsuario = usuariaLogada
     ? dadosUsuaria.solicitacoesRecebidas || []
     : [];
-  const conexoesUsuario = usuariaLogada ? dadosUsuaria.conexoes || [] : [];
+  const conexoesUsuario = usuariaLogada ? todasConexoesChat : [];
 
   return (
-    <div className="page-shell">
+    <div className={`page-shell layout-${layoutSite}${temaEscuro ? ' tema-escuro' : ''}`}>
       <input
         ref={inputImgAdaRef}
         type="file"
@@ -1178,6 +1629,7 @@ function App() {
             onClick={() => {
               setPerfilVisitado(null);
               setAbaAtiva('inicio');
+              setMenuAberto(false);
             }}
           >
             <span className="brand-ada">Ada</span>
@@ -1185,25 +1637,51 @@ function App() {
             <span className="brand-dot" aria-hidden="true" />
           </button>
 
-          <nav className="nav-links" aria-label="Navegação principal">
+          <button
+            type="button"
+            className="menu-toggle"
+            aria-label={menuAberto ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={menuAberto}
+            aria-controls="navegacao-principal"
+            onClick={() => setMenuAberto((aberto) => !aberto)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+
+          <nav
+            id="navegacao-principal"
+            className={`nav-links${menuAberto ? ' menu-open' : ''}`}
+            aria-label="Navegação principal"
+          >
             <button
               type="button"
               className={`nav-btn ${abaAtiva === 'vagas' ? 'active' : ''}`}
-              onClick={() => setAbaAtiva('vagas')}
+              onClick={() => {
+                setAbaAtiva('vagas');
+                setMenuAberto(false);
+              }}
             >
               Vagas
             </button>
             <button
               type="button"
               className={`nav-btn ${abaAtiva === 'workshops' ? 'active' : ''}`}
-              onClick={() => setAbaAtiva('workshops')}
+              onClick={() => {
+                setAbaAtiva('workshops');
+                setMenuAberto(false);
+              }}
             >
               Workshops
             </button>
             <button
               type="button"
               className={`nav-btn ${abaAtiva === 'apadrinhamento' ? 'active' : ''}`}
-              onClick={() => setAbaAtiva('apadrinhamento')}
+              onClick={() => {
+                setAbaAtiva('apadrinhamento');
+                setMenuAberto(false);
+              }}
             >
               Apadrinhamento
             </button>
@@ -1213,6 +1691,7 @@ function App() {
               onClick={() => {
                 setPerfilVisitado(null);
                 setAbaAtiva('comunidade');
+                setMenuAberto(false);
               }}
             >
               Comunidade
@@ -1220,18 +1699,76 @@ function App() {
             <button
               type="button"
               className={`nav-btn ${abaAtiva === 'ada' ? 'active' : ''}`}
-              onClick={() => setAbaAtiva('ada')}
+              onClick={() => {
+                setAbaAtiva('ada');
+                setMenuAberto(false);
+              }}
             >
               Quem somos nós
             </button>
+            {usuariaLogada && (
+              <button type="button" className="nav-btn mobile-menu-logout" onClick={handleLogout}>
+                Sair
+              </button>
+            )}
           </nav>
 
           <div className="header-actions">
+            <button
+              type="button"
+              className="icon-nav-btn theme-toggle"
+              aria-label={temaEscuro ? 'Ativar tema claro' : 'Ativar tema noturno'}
+              title={temaEscuro ? 'Ativar tema claro' : 'Ativar tema noturno'}
+              onClick={() => setTemaEscuro((escuro) => !escuro)}
+            >
+              {temaEscuro ? (
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+                </svg>
+              ) : (
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
+                </svg>
+              )}
+            </button>
+
             {isAdmin && (
               <button
                 type="button"
                 className={modoEdicaoAdmin ? 'btn-applied' : 'btn-ghost'}
-                onClick={() => setModoEdicaoAdmin((prev) => !prev)}
+                onClick={() => {
+                  const ativandoEdicao = !modoEdicaoAdmin;
+                  setModoEdicaoAdmin(ativandoEdicao);
+                  if (ativandoEdicao) {
+                    setAbaAtiva('inicio');
+                    setEditandoTextoCapa(false);
+                  } else {
+                    setEditandoTextoCapa(false);
+                    setConteudoEditandoAdmin(null);
+                    setEdicaoPostAdmin(null);
+                  }
+                }}
               >
                 {modoEdicaoAdmin ? '✓ Editando site' : 'Editar site'}
               </button>
@@ -1247,6 +1784,8 @@ function App() {
                   aria-label="Mensagens com conexões"
                   onClick={() => {
                     setChatDockAberto((prev) => !prev);
+                    setConexaoSelecionadaChat(null);
+                    setBuscaConexaoNome('');
                     setChatMinimizado(false);
                   }}
                 >
@@ -1402,8 +1941,8 @@ function App() {
                   onClick={() => setAbaAtiva('perfil')}
                 >
                   <span className="user-avatar">
-                    {usuariaLogada.fotoPerfil ? (
-                      <img src={usuariaLogada.fotoPerfil} alt={usuariaLogada.nomeCompleto} />
+                    {obterFotoPerfil(usuariaLogada) ? (
+                      <img src={obterFotoPerfil(usuariaLogada)} alt={usuariaLogada.nomeCompleto} />
                     ) : (
                       (usuariaLogada.nomeCompleto || 'A').charAt(0).toUpperCase()
                     )}
@@ -1413,11 +1952,8 @@ function App() {
 
                 <button
                   type="button"
-                  className="btn-ghost"
-                  onClick={() => {
-                    setUsuariaLogada(null);
-                    setAbaAtiva('inicio');
-                  }}
+                  className="btn-ghost desktop-logout"
+                  onClick={handleLogout}
                 >
                   Sair
                 </button>
@@ -1453,15 +1989,25 @@ function App() {
       </header>
 
       <main className="main-content">
+        {isAdmin && avisoAdmin && (
+          <div className="status-banner error" role="status" style={{ marginBottom: 16 }}>
+            {avisoAdmin}
+          </div>
+        )}
         {/* ================= INÍCIO ================= */}
         {abaAtiva === 'inicio' && (
           <>
             <section className="hero-grid">
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                  <div className="eyebrow" style={{ marginBottom: 0 }}>
-                    {textosSite.eyebrowCapa}
-                  </div>
+                  <TextoEditavelInline
+                    texto={textosSite.eyebrowCapa}
+                    editavel={isAdmin && modoEdicaoAdmin}
+                    aoSalvar={(texto) => salvarTextoSite('eyebrowCapa', texto)}
+                    elemento="div"
+                    classe="eyebrow"
+                    style={{ marginBottom: 0 }}
+                  />
                   {isAdmin && modoEdicaoAdmin && (
                     <button
                       type="button"
@@ -1476,12 +2022,39 @@ function App() {
                 {isAdmin && modoEdicaoAdmin && editandoTextoCapa ? (
                   <div className="panel-box form-stack" style={{ marginTop: 12 }}>
                     <div className="form-field">
-                      <label>Título — parte 1</label>
+                      <label htmlFor="admin-layout-site">Layout geral</label>
+                      <select
+                        id="admin-layout-site"
+                        value={layoutSite}
+                        onChange={(e) => setLayoutSite(e.target.value)}
+                      >
+                        <option value="padrao">Padrão</option>
+                        <option value="compacto">Compacto</option>
+                        <option value="amplo">Mais amplo</option>
+                      </select>
+                    </div>
+                    <div className="form-field">
+                      <label>Selo da capa</label>
                       <input
+                        type="text"
+                        value={textosSite.eyebrowCapa}
+                        onChange={(e) =>
+                          setTextosSite({ ...textosSite, eyebrowCapa: e.target.value })
+                        }
+                      />
+                    </div>
+                    <div className="form-field">
+                      <label htmlFor="admin-title-part-one">Título — parte 1</label>
+                      <input
+                        id="admin-title-part-one"
                         type="text"
                         value={textosSite.tituloCapaParte1}
                         onChange={(e) =>
-                          setTextosSite({ ...textosSite, tituloCapaParte1: e.target.value })
+                          setTextosSite({
+                            ...textosSite,
+                            tituloCapaCompleto: '',
+                            tituloCapaParte1: e.target.value,
+                          })
                         }
                       />
                     </div>
@@ -1491,7 +2064,25 @@ function App() {
                         type="text"
                         value={textosSite.tituloCapaDestaque}
                         onChange={(e) =>
-                          setTextosSite({ ...textosSite, tituloCapaDestaque: e.target.value })
+                          setTextosSite({
+                            ...textosSite,
+                            tituloCapaCompleto: '',
+                            tituloCapaDestaque: e.target.value,
+                          })
+                        }
+                      />
+                    </div>
+                    <div className="form-field">
+                      <label>Título — parte 2</label>
+                      <input
+                        type="text"
+                        value={textosSite.tituloCapaParte2}
+                        onChange={(e) =>
+                          setTextosSite({
+                            ...textosSite,
+                            tituloCapaCompleto: '',
+                            tituloCapaParte2: e.target.value,
+                          })
                         }
                       />
                     </div>
@@ -1505,6 +2096,99 @@ function App() {
                         }
                       />
                     </div>
+                    <div className="form-field">
+                      <label>Título da seção de vagas</label>
+                      <input
+                        type="text"
+                        value={textosSite.tituloSecaoVagas}
+                        onChange={(e) =>
+                          setTextosSite({ ...textosSite, tituloSecaoVagas: e.target.value })
+                        }
+                      />
+                    </div>
+                    <div className="form-field">
+                      <label>Descrição da seção de vagas</label>
+                      <textarea
+                        rows={2}
+                        value={textosSite.descricaoSecaoVagas}
+                        onChange={(e) =>
+                          setTextosSite({ ...textosSite, descricaoSecaoVagas: e.target.value })
+                        }
+                      />
+                    </div>
+                    <div className="form-field">
+                      <label>Título da seção de workshops</label>
+                      <input
+                        type="text"
+                        value={textosSite.tituloSecaoWorkshops}
+                        onChange={(e) =>
+                          setTextosSite({ ...textosSite, tituloSecaoWorkshops: e.target.value })
+                        }
+                      />
+                    </div>
+                    <div className="form-field">
+                      <label>Título da seção de apadrinhamento</label>
+                      <input
+                        type="text"
+                        value={textosSite.tituloSecaoApadrinhamento}
+                        onChange={(e) =>
+                          setTextosSite({
+                            ...textosSite,
+                            tituloSecaoApadrinhamento: e.target.value,
+                          })
+                        }
+                      />
+                    </div>
+                    <div className="form-field">
+                      <label>Título da seção de comunidade</label>
+                      <input
+                        type="text"
+                        value={textosSite.tituloSecaoComunidade}
+                        onChange={(e) =>
+                          setTextosSite({ ...textosSite, tituloSecaoComunidade: e.target.value })
+                        }
+                      />
+                    </div>
+                    <div className="form-field">
+                      <label>Texto da citação final — parte 1</label>
+                      <textarea
+                        rows={2}
+                        value={textosSite.citacaoFinalParte1}
+                        onChange={(e) =>
+                          setTextosSite({ ...textosSite, citacaoFinalParte1: e.target.value })
+                        }
+                      />
+                    </div>
+                    <div className="form-field">
+                      <label>Texto da citação final — destaque</label>
+                      <input
+                        type="text"
+                        value={textosSite.citacaoFinalDestaque}
+                        onChange={(e) =>
+                          setTextosSite({ ...textosSite, citacaoFinalDestaque: e.target.value })
+                        }
+                      />
+                    </div>
+                    <div className="form-field">
+                      <label>Texto da citação final — parte 2</label>
+                      <textarea
+                        rows={2}
+                        value={textosSite.citacaoFinalParte2}
+                        onChange={(e) =>
+                          setTextosSite({ ...textosSite, citacaoFinalParte2: e.target.value })
+                        }
+                      />
+                    </div>
+                    <div className="form-field">
+                      <label>Descrição do rodapé</label>
+                      <textarea
+                        rows={3}
+                        value={textosSite.rodapeDescricao}
+                        onChange={(e) =>
+                          setTextosSite({ ...textosSite, rodapeDescricao: e.target.value })
+                        }
+                      />
+                    </div>
                     <button
                       type="button"
                       className="btn-solid"
@@ -1515,12 +2199,36 @@ function App() {
                   </div>
                 ) : (
                   <>
-                    <h1 className="hero-title" style={{ marginTop: 8 }}>
-                      {textosSite.tituloCapaParte1}
-                      <em>{textosSite.tituloCapaDestaque}</em>
-                      {textosSite.tituloCapaParte2}
-                    </h1>
-                    <p className="hero-subtitle">{textosSite.subtituloCapa}</p>
+                    <TextoEditavelInline
+                      texto={
+                        textosSite.tituloCapaCompleto ||
+                        `${textosSite.tituloCapaParte1}${textosSite.tituloCapaDestaque}${textosSite.tituloCapaParte2}`
+                      }
+                      editavel={isAdmin && modoEdicaoAdmin}
+                      aoSalvar={(texto) => salvarTextoSite('tituloCapaCompleto', texto)}
+                      elemento="h1"
+                      classe="hero-title"
+                      style={{ marginTop: 8 }}
+                      renderizar={
+                        textosSite.tituloCapaCompleto
+                          ? undefined
+                          : () => (
+                              <>
+                                {textosSite.tituloCapaParte1}
+                                <em>{textosSite.tituloCapaDestaque}</em>
+                                {textosSite.tituloCapaParte2}
+                              </>
+                            )
+                      }
+                    />
+                    <TextoEditavelInline
+                      texto={textosSite.subtituloCapa}
+                      editavel={isAdmin && modoEdicaoAdmin}
+                      aoSalvar={(texto) => salvarTextoSite('subtituloCapa', texto)}
+                      elemento="p"
+                      classe="hero-subtitle"
+                      multiline
+                    />
                   </>
                 )}
 
@@ -1546,15 +2254,15 @@ function App() {
                 <div className="metrics-strip">
                   <div className="metric-item">
                     <strong>{todasVagas.length}</strong>
-                    <span>Vagas abertas</span>
+                    <span>{textosSite.labelVagasAbertas}</span>
                   </div>
                   <div className="metric-item">
                     <strong>{todosWorkshops.length}</strong>
-                    <span>Workshops</span>
+                    <span>{textosSite.labelWorkshops}</span>
                   </div>
                   <div className="metric-item">
                     <strong>{topicos.length}</strong>
-                    <span>Discussões ativas</span>
+                    <span>{textosSite.labelDiscussaoAtiva}</span>
                   </div>
                 </div>
               </div>
@@ -1571,13 +2279,28 @@ function App() {
                   {isAdmin && modoEdicaoAdmin && (
                     <button
                       type="button"
-                      className="ada-photo-edit-btn"
+                      className="inline-image-pencil"
+                      aria-label="Alterar imagem de Ada Lovelace"
+                      title="Alterar imagem"
                       onClick={(e) => {
                         e.stopPropagation();
                         inputImgAdaRef.current?.click();
                       }}
                     >
-                      Alterar foto da Ada
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M12 20h9" />
+                        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z" />
+                      </svg>
                     </button>
                   )}
 
@@ -1590,20 +2313,26 @@ function App() {
                         onError={() => setImagemAda(null)}
                       />
                       <div className="hero-img-caption-bar">
-                        <span>Ada Lovelace (1815 – 1852)</span>
-                        <strong>Quem somos nós & Ada →</strong>
+                        <TextoEditavelInline
+                          texto={textosSite.legendaFotoAda}
+                          editavel={isAdmin && modoEdicaoAdmin}
+                          aoSalvar={(texto) => salvarTextoSite('legendaFotoAda', texto)}
+                          elemento="span"
+                        />
+                        <TextoEditavelInline
+                          texto={textosSite.linkQuemSomos}
+                          editavel={isAdmin && modoEdicaoAdmin}
+                          aoSalvar={(texto) => salvarTextoSite('linkQuemSomos', texto)}
+                          elemento="strong"
+                        />
                       </div>
                     </>
                   ) : (
                     <div className="hero-placeholder-art">
                       <span className="ada-badge">1815 – 1852 · Ada Lovelace</span>
                       <div>
-                        <p className="ada-quote">
-                          “A imaginação é a faculdade da descoberta, por excelência.”
-                        </p>
-                        <p className="ada-caption">
-                          Clique para ler sobre o projeto AdaCode e quem foi Ada Lovelace →
-                        </p>
+                        <TextoEditavelInline texto={textosSite.citacaoAdaDestaque} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('citacaoAdaDestaque', texto)} elemento="p" classe="ada-quote" multiline />
+                        <TextoEditavelInline texto={textosSite.legendaImagemAda} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('legendaImagemAda', texto)} elemento="p" classe="ada-caption" />
                       </div>
                     </div>
                   )}
@@ -1612,54 +2341,56 @@ function App() {
             </section>
 
             <section className="dark-pillars-band">
-              <div className="eyebrow light">O QUE VOCÊ ENCONTRA AQUI</div>
-              <h2>Três caminhos, uma mesma rede.</h2>
+              <TextoEditavelInline
+                texto={textosSite.eyebrowFaixaPilares}
+                editavel={isAdmin && modoEdicaoAdmin}
+                aoSalvar={(texto) => salvarTextoSite('eyebrowFaixaPilares', texto)}
+                elemento="div"
+                classe="eyebrow light"
+              />
+              <TextoEditavelInline
+                texto={textosSite.tituloFaixaPilares}
+                editavel={isAdmin && modoEdicaoAdmin}
+                aoSalvar={(texto) => salvarTextoSite('tituloFaixaPilares', texto)}
+                elemento="h2"
+              />
 
               <div className="pillars-grid">
                 <article className="dark-pillar-card">
                   <div>
-                    <h3>Vagas com equidade</h3>
-                    <p>
-                      De estágio e transição de carreira a cargos sêniores com faixas salariais
-                      transparentes desde a primeira etapa.
-                    </p>
+                    <TextoEditavelInline texto={textosSite.tituloPilarVagasHome} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('tituloPilarVagasHome', texto)} elemento="h3" />
+                    <TextoEditavelInline texto={textosSite.textoPilarVagasHome} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('textoPilarVagasHome', texto)} elemento="p" multiline />
                   </div>
                   <button type="button" className="link-gold" onClick={() => setAbaAtiva('vagas')}>
-                    Explorar →
+                    {textosSite.linkExplorar}
                   </button>
                 </article>
 
                 <article className="dark-pillar-card">
                   <div>
-                    <h3>Workshops práticos</h3>
-                    <p>
-                      Portfólio, transição de carreira, negociação e arquitetura com quem vive isso
-                      todo dia.
-                    </p>
+                    <TextoEditavelInline texto={textosSite.tituloPilarWorkshopsHome} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('tituloPilarWorkshopsHome', texto)} elemento="h3" />
+                    <TextoEditavelInline texto={textosSite.textoPilarWorkshopsHome} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('textoPilarWorkshopsHome', texto)} elemento="p" multiline />
                   </div>
                   <button
                     type="button"
                     className="link-gold"
                     onClick={() => setAbaAtiva('workshops')}
                   >
-                    Explorar →
+                    {textosSite.linkExplorar}
                   </button>
                 </article>
 
                 <article className="dark-pillar-card">
                   <div>
-                    <h3>Fórum & Conexões</h3>
-                    <p>
-                      Espaço aberto para trocar vivências reais, dicas de estudo, conexões e
-                      mensagens diretas.
-                    </p>
+                    <TextoEditavelInline texto={textosSite.tituloPilarComunidadeHome} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('tituloPilarComunidadeHome', texto)} elemento="h3" />
+                    <TextoEditavelInline texto={textosSite.textoPilarComunidadeHome} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('textoPilarComunidadeHome', texto)} elemento="p" multiline />
                   </div>
                   <button
                     type="button"
                     className="link-gold"
                     onClick={() => setAbaAtiva('comunidade')}
                   >
-                    Abrir comunidade →
+                    {textosSite.linkAbrirComunidade}
                   </button>
                 </article>
               </div>
@@ -1668,11 +2399,11 @@ function App() {
             <section className="section-block">
               <div className="section-top-row">
                 <div>
-                  <div className="eyebrow">RECÉM-PUBLICADAS</div>
-                  <h2>Vagas da semana</h2>
+                  <TextoEditavelInline texto={textosSite.eyebrowVagasRecentes} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('eyebrowVagasRecentes', texto)} elemento="div" classe="eyebrow" />
+                  <TextoEditavelInline texto={textosSite.tituloVagasRecentes} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('tituloVagasRecentes', texto)} elemento="h2" />
                 </div>
                 <button type="button" className="btn-ghost" onClick={() => setAbaAtiva('vagas')}>
-                  Filtrar todas as vagas →
+                  {textosSite.ctaFiltrarVagas}
                 </button>
               </div>
 
@@ -1706,9 +2437,14 @@ function App() {
                 <em>{textosSite.citacaoFinalDestaque}</em>
                 {textosSite.citacaoFinalParte2}
               </blockquote>
-              <p className="feed-desc" style={{ margin: '0 auto 18px' }}>
-                O princípio por trás da rede AdaCode
-              </p>
+              <TextoEditavelInline
+                texto={textosSite.descricaoCitacaoFinal}
+                editavel={isAdmin && modoEdicaoAdmin}
+                aoSalvar={(texto) => salvarTextoSite('descricaoCitacaoFinal', texto)}
+                elemento="p"
+                classe="feed-desc"
+                style={{ margin: '0 auto 18px' }}
+              />
               {!usuariaLogada && (
                 <button
                   type="button"
@@ -1718,7 +2454,7 @@ function App() {
                     setAbaAtiva('auth');
                   }}
                 >
-                  Criar meu perfil gratuito
+                  {textosSite.ctaCriarPerfil}
                 </button>
               )}
             </section>
@@ -1728,74 +2464,37 @@ function App() {
         {/* ================= QUEM SOMOS NÓS + POR QUE ADA LOVELACE ================= */}
         {abaAtiva === 'ada' && (
           <section>
-            <div className="eyebrow">QUEM SOMOS NÓS</div>
-            <h1 className="hero-title">
-              Construindo portas reais para <em>mulheres na tecnologia.</em>
-            </h1>
-            <p className="hero-subtitle">
-              O <strong>AdaCode</strong> nasceu com um propósito claro: reduzir barreiras de entrada,
-              fortalecer a permanência e ampliar a representatividade de mulheres na área de
-              tecnologia — alinhado ao <strong>ODS 5 (Igualdade de Gênero)</strong>.
-            </p>
+            <TextoEditavelInline texto={textosSite.eyebrowQuemSomos} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('eyebrowQuemSomos', texto)} elemento="div" classe="eyebrow" />
+            <TextoEditavelInline texto={textosSite.tituloQuemSomos} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('tituloQuemSomos', texto)} elemento="h1" classe="hero-title" />
+            <TextoEditavelInline texto={textosSite.textoQuemSomos} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('textoQuemSomos', texto)} elemento="p" classe="hero-subtitle" multiline />
 
             <div className="two-col-cards" style={{ marginBottom: 28 }}>
               <div className="panel-box">
-                <div className="eyebrow">IDEALIZAÇÃO & IMPORTÂNCIA</div>
-                <h3 style={{ marginTop: 0 }}>Por que criamos este espaço?</h3>
-                <p className="feed-desc">
-                  Muitas mulheres chegam à tecnologia por caminhos diversos: faculdades, cursos
-                  intensivos, transição de carreira ou recolocação profissional. Ainda assim,
-                  enfrentam processos opacos, falta de indicações e ambientes pouco acolhedores.
-                </p>
-                <p className="feed-desc" style={{ marginBottom: 0 }}>
-                  Aqui reunimos vagas com faixas salariais transparentes, workshops práticos,
-                  programas de apadrinhamento e uma comunidade de apoio mútuo para que ninguém
-                  caminhe sozinha.
-                </p>
+                <TextoEditavelInline texto={textosSite.eyebrowIdealizacao} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('eyebrowIdealizacao', texto)} elemento="div" classe="eyebrow" />
+                <TextoEditavelInline texto={textosSite.tituloIdealizacao} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('tituloIdealizacao', texto)} elemento="h3" style={{ marginTop: 0 }} />
+                <TextoEditavelInline texto={textosSite.textoIdealizacao1} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('textoIdealizacao1', texto)} elemento="p" classe="feed-desc" multiline />
+                <TextoEditavelInline texto={textosSite.textoIdealizacao2} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('textoIdealizacao2', texto)} elemento="p" classe="feed-desc" multiline style={{ marginBottom: 0 }} />
               </div>
 
               <div className="panel-box">
-                <div className="eyebrow">NOSSOS PILARES</div>
-                <h3 style={{ marginTop: 0 }}>Como atuamos na prática</h3>
-                <p className="feed-desc">
-                  <strong>1. Transparência e equidade:</strong> vagas organizadas por área,
-                  modalidade e faixa salarial real.
-                </p>
-                <p className="feed-desc">
-                  <strong>2. Troca genuína:</strong> fórum para compartilhar vivências reais,
-                  dúvidas técnicas e aprendizados de carreira.
-                </p>
-                <p className="feed-desc" style={{ marginBottom: 0 }}>
-                  <strong>3. Conexão com propósito:</strong> rede entre iniciantes, profissionais em
-                  transição e lideranças.
-                </p>
+                <TextoEditavelInline texto={textosSite.eyebrowPilares} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('eyebrowPilares', texto)} elemento="div" classe="eyebrow" />
+                <TextoEditavelInline texto={textosSite.tituloPilares} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('tituloPilares', texto)} elemento="h3" style={{ marginTop: 0 }} />
+                <TextoEditavelInline texto={textosSite.textoPilar1} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('textoPilar1', texto)} elemento="p" classe="feed-desc" multiline />
+                <TextoEditavelInline texto={textosSite.textoPilar2} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('textoPilar2', texto)} elemento="p" classe="feed-desc" multiline />
+                <TextoEditavelInline texto={textosSite.textoPilar3} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('textoPilar3', texto)} elemento="p" classe="feed-desc" multiline style={{ marginBottom: 0 }} />
               </div>
             </div>
 
             {/* SEÇÃO DEDICADA A ADA LOVELACE */}
             <div className="panel-box" style={{ marginBottom: 20 }}>
-              <div className="eyebrow">POR QUE ADA LOVELACE?</div>
-              <h2 style={{ marginTop: 0 }}>Quem foi Ada Lovelace e por que leva o nome dela</h2>
+              <TextoEditavelInline texto={textosSite.eyebrowAdaLovelace} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('eyebrowAdaLovelace', texto)} elemento="div" classe="eyebrow" />
+              <TextoEditavelInline texto={textosSite.tituloAdaLovelace} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('tituloAdaLovelace', texto)} elemento="h2" style={{ marginTop: 0 }} />
 
               <div className="hero-grid" style={{ marginBottom: 0 }}>
                 <div>
-                  <p className="feed-desc">
-                    <strong>Augusta Ada Byron, Condessa de Lovelace (1815–1852)</strong>, foi uma
-                    matemática e escritora visionária. Em <strong>1843</strong>, ao traduzir e anotar
-                    os estudos sobre a Máquina Analítica de Charles Babbage, escreveu o que é
-                    reconhecido como o <strong>primeiro algoritmo</strong> pensado para ser
-                    executado por uma máquina.
-                  </p>
-                  <p className="feed-desc">
-                    Mais do que cálculos, Ada compreendeu que uma máquina programável poderia
-                    manipular símbolos, criar música e gerar gráficos — antecipando a própria
-                    essência do software moderno.
-                  </p>
-                  <p className="feed-desc" style={{ marginBottom: 0 }}>
-                    Homenagear Ada Lovelace é lembrar que a computação nasceu também do olhar
-                    criativo e analítico de uma mulher — e que o futuro da tecnologia pertence a
-                    todas.
-                  </p>
+                  <TextoEditavelInline texto={textosSite.textoAda1} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('textoAda1', texto)} elemento="p" classe="feed-desc" multiline />
+                  <TextoEditavelInline texto={textosSite.textoAda2} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('textoAda2', texto)} elemento="p" classe="feed-desc" multiline />
+                  <TextoEditavelInline texto={textosSite.textoAda3} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('textoAda3', texto)} elemento="p" classe="feed-desc" multiline style={{ marginBottom: 0 }} />
                 </div>
 
                 <div className="hero-media-wrapper" style={{ cursor: 'default' }}>
@@ -1804,10 +2503,25 @@ function App() {
                     {isAdmin && modoEdicaoAdmin && (
                       <button
                         type="button"
-                        className="ada-photo-edit-btn"
+                        className="inline-image-pencil"
+                        aria-label="Alterar imagem de Ada Lovelace"
+                        title="Alterar imagem"
                         onClick={() => inputImgAdaRef.current?.click()}
                       >
-                        Alterar foto da Ada
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M12 20h9" />
+                          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z" />
+                        </svg>
                       </button>
                     )}
 
@@ -1822,13 +2536,8 @@ function App() {
                       <div className="hero-placeholder-art">
                         <span className="ada-badge">1815 – 1852 · Nota G (1843)</span>
                         <div>
-                          <p className="ada-quote">
-                            “A Máquina Analítica tece padrões algébricos assim como o tear de
-                            Jacquard tece flores e folhas.”
-                          </p>
-                          <p className="ada-caption">
-                            Ada Lovelace · Pioneira da programação
-                          </p>
+                          <TextoEditavelInline texto={textosSite.citacaoAda} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('citacaoAda', texto)} elemento="p" classe="ada-quote" multiline />
+                          <TextoEditavelInline texto={textosSite.legendaAda} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('legendaAda', texto)} elemento="p" classe="ada-caption" />
                         </div>
                       </div>
                     )}
@@ -1844,10 +2553,15 @@ function App() {
           <section>
             <div className="section-top-row">
               <div>
-                <div className="eyebrow">OPORTUNIDADES</div>
-                <h1 className="hero-title" style={{ marginBottom: 6 }}>
-                  Vagas para <em>começar, migrar ou liderar.</em>
-                </h1>
+                <TextoEditavelInline texto={textosSite.eyebrowOportunidades} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('eyebrowOportunidades', texto)} elemento="div" classe="eyebrow" />
+                <TextoEditavelInline
+                  texto={textosSite.tituloSecaoVagas}
+                  editavel={isAdmin && modoEdicaoAdmin}
+                  aoSalvar={(texto) => salvarTextoSite('tituloSecaoVagas', texto)}
+                  elemento="h1"
+                  classe="hero-title"
+                  style={{ marginBottom: 6 }}
+                />
               </div>
 
               {isAdmin && modoEdicaoAdmin && (
@@ -1861,9 +2575,14 @@ function App() {
               )}
             </div>
 
-            <p className="hero-subtitle">
-              Filtre por área, modalidade de trabalho e faixa salarial real.
-            </p>
+            <TextoEditavelInline
+              texto={textosSite.descricaoSecaoVagas}
+              editavel={isAdmin && modoEdicaoAdmin}
+              aoSalvar={(texto) => salvarTextoSite('descricaoSecaoVagas', texto)}
+              elemento="p"
+              classe="hero-subtitle"
+              multiline
+            />
 
             {isAdmin && modoEdicaoAdmin && criandoVagaInline && (
               <form
@@ -2001,7 +2720,81 @@ function App() {
               {vagasFiltradas.map((vaga) => {
                 const candidatada = estaInscrita('vagas', vaga.id);
                 return (
-                  <article key={vaga.id} className="vaga-standard-row">
+                  <React.Fragment key={vaga.id}>
+                  {conteudoEditandoAdmin?.tipo === 'vaga' &&
+                    conteudoEditandoAdmin.item.id === vaga.id && (
+                      <form
+                        className="panel-box form-stack"
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          salvarConteudoAdmin('vaga', conteudoEditandoAdmin.item);
+                        }}
+                      >
+                        <div className="form-two-cols">
+                          <div className="form-field">
+                            <label>Título da vaga</label>
+                            <input
+                              value={conteudoEditandoAdmin.item.titulo || ''}
+                              onChange={(e) => atualizarCampoAdmin('titulo', e.target.value)}
+                            />
+                          </div>
+                          <div className="form-field">
+                            <label>Empresa</label>
+                            <input
+                              value={conteudoEditandoAdmin.item.empresa || ''}
+                              onChange={(e) => atualizarCampoAdmin('empresa', e.target.value)}
+                            />
+                          </div>
+                        </div>
+                        <div className="form-two-cols">
+                          <div className="form-field">
+                            <label>Localização</label>
+                            <input
+                              value={conteudoEditandoAdmin.item.localizacao || ''}
+                              onChange={(e) => atualizarCampoAdmin('localizacao', e.target.value)}
+                            />
+                          </div>
+                          <div className="form-field">
+                            <label>Faixa salarial</label>
+                            <input
+                              value={conteudoEditandoAdmin.item.faixaSalarial || ''}
+                              onChange={(e) => atualizarCampoAdmin('faixaSalarial', e.target.value)}
+                            />
+                          </div>
+                        </div>
+                        <div className="form-two-cols">
+                          <div className="form-field">
+                            <label>Área</label>
+                            <input
+                              value={conteudoEditandoAdmin.item.area || ''}
+                              onChange={(e) => atualizarCampoAdmin('area', e.target.value)}
+                            />
+                          </div>
+                          <div className="form-field">
+                            <label>Modalidade</label>
+                            <input
+                              value={conteudoEditandoAdmin.item.modeloTrabalho || ''}
+                              onChange={(e) => atualizarCampoAdmin('modeloTrabalho', e.target.value)}
+                            />
+                          </div>
+                        </div>
+                        <div className="form-field">
+                          <label>Descrição</label>
+                          <textarea
+                            rows={3}
+                            value={conteudoEditandoAdmin.item.descricao || ''}
+                            onChange={(e) => atualizarCampoAdmin('descricao', e.target.value)}
+                          />
+                        </div>
+                        <div style={{ display: 'flex', gap: 8 }}>
+                          <button type="submit" className="btn-solid">Salvar alterações</button>
+                          <button type="button" className="btn-ghost" onClick={() => setConteudoEditandoAdmin(null)}>
+                            Cancelar
+                          </button>
+                        </div>
+                      </form>
+                    )}
+                  <article className="vaga-standard-row">
                     <div>
                       <div className="feed-company">{vaga.empresa}</div>
                       <h3 className="feed-title">{vaga.titulo}</h3>
@@ -2020,6 +2813,22 @@ function App() {
                       </div>
 
                       <div style={{ display: 'flex', gap: 8 }}>
+                        {isAdmin && modoEdicaoAdmin && (
+                          <button
+                            type="button"
+                            className="inline-copy-pencil"
+                            aria-label={`Editar vaga ${vaga.titulo}`}
+                            title="Editar vaga"
+                            onClick={() =>
+                              setConteudoEditandoAdmin({ tipo: 'vaga', item: { ...vaga } })
+                            }
+                          >
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                              <path d="M12 20h9" />
+                              <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z" />
+                            </svg>
+                          </button>
+                        )}
                         <button
                           type="button"
                           className={candidatada ? 'btn-applied' : 'btn-ghost'}
@@ -2040,6 +2849,7 @@ function App() {
                       </div>
                     </div>
                   </article>
+                  </React.Fragment>
                 );
               })}
             </div>
@@ -2051,10 +2861,15 @@ function App() {
           <section>
             <div className="section-top-row">
               <div>
-                <div className="eyebrow">WORKSHOPS</div>
-                <h1 className="hero-title" style={{ marginBottom: 6 }}>
-                  Aprenda com quem <em>já abriu o caminho.</em>
-                </h1>
+                <TextoEditavelInline texto={textosSite.eyebrowWorkshops} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('eyebrowWorkshops', texto)} elemento="div" classe="eyebrow" />
+                <TextoEditavelInline
+                  texto={textosSite.tituloSecaoWorkshops}
+                  editavel={isAdmin && modoEdicaoAdmin}
+                  aoSalvar={(texto) => salvarTextoSite('tituloSecaoWorkshops', texto)}
+                  elemento="h1"
+                  classe="hero-title"
+                  style={{ marginBottom: 6 }}
+                />
               </div>
 
               {isAdmin && modoEdicaoAdmin && (
@@ -2148,7 +2963,67 @@ function App() {
                 const dt = formatarDataWorkshop(w.dataInicio);
                 const inscrita = estaInscrita('workshops', w.id);
                 return (
-                  <article key={w.id} className="workshop-row">
+                  <React.Fragment key={w.id}>
+                  {conteudoEditandoAdmin?.tipo === 'workshop' &&
+                    conteudoEditandoAdmin.item.id === w.id && (
+                      <form
+                        className="panel-box form-stack"
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          salvarConteudoAdmin('workshop', conteudoEditandoAdmin.item);
+                        }}
+                      >
+                        <div className="form-two-cols">
+                          <div className="form-field">
+                            <label htmlFor="admin-workshop-title">Título</label>
+                            <input
+                              id="admin-workshop-title"
+                              value={conteudoEditandoAdmin.item.titulo || ''}
+                              onChange={(e) => atualizarCampoAdmin('titulo', e.target.value)}
+                            />
+                          </div>
+                          <div className="form-field">
+                            <label>Palestrante</label>
+                            <input
+                              value={conteudoEditandoAdmin.item.palestrante || ''}
+                              onChange={(e) => atualizarCampoAdmin('palestrante', e.target.value)}
+                            />
+                          </div>
+                        </div>
+                        <div className="form-two-cols">
+                          <div className="form-field">
+                            <label>Data e horário</label>
+                            <input
+                              type="datetime-local"
+                              value={(conteudoEditandoAdmin.item.dataInicio || '').slice(0, 16)}
+                              onChange={(e) => atualizarCampoAdmin('dataInicio', e.target.value)}
+                            />
+                          </div>
+                          <div className="form-field">
+                            <label>Formato</label>
+                            <input
+                              value={conteudoEditandoAdmin.item.formato || ''}
+                              onChange={(e) => atualizarCampoAdmin('formato', e.target.value)}
+                            />
+                          </div>
+                        </div>
+                        <div className="form-field">
+                          <label>Descrição</label>
+                          <textarea
+                            rows={3}
+                            value={conteudoEditandoAdmin.item.descricao || ''}
+                            onChange={(e) => atualizarCampoAdmin('descricao', e.target.value)}
+                          />
+                        </div>
+                        <div style={{ display: 'flex', gap: 8 }}>
+                          <button type="submit" className="btn-solid">Salvar alterações</button>
+                          <button type="button" className="btn-ghost" onClick={() => setConteudoEditandoAdmin(null)}>
+                            Cancelar
+                          </button>
+                        </div>
+                      </form>
+                    )}
+                  <article className="workshop-row">
                     <div className="workshop-left">
                       <div className="date-box">
                         <strong>{dt.dia}</strong>
@@ -2169,14 +3044,33 @@ function App() {
                       </div>
                     </div>
 
-                    <button
-                      type="button"
-                      className={inscrita ? 'btn-applied' : 'btn-ghost'}
-                      onClick={() => exigirLoginOuAlternar('workshops', w)}
-                    >
-                      {inscrita ? '✓ Presença confirmada' : 'Marcar presença'}
-                    </button>
+                    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                      {isAdmin && modoEdicaoAdmin && (
+                        <button
+                          type="button"
+                          className="inline-copy-pencil"
+                          aria-label={`Editar workshop ${w.titulo}`}
+                          title="Editar workshop"
+                          onClick={() =>
+                            setConteudoEditandoAdmin({ tipo: 'workshop', item: { ...w } })
+                          }
+                        >
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <path d="M12 20h9" />
+                            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z" />
+                          </svg>
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        className={inscrita ? 'btn-applied' : 'btn-ghost'}
+                        onClick={() => exigirLoginOuAlternar('workshops', w)}
+                      >
+                        {inscrita ? '✓ Presença confirmada' : 'Marcar presença'}
+                      </button>
+                    </div>
                   </article>
+                  </React.Fragment>
                 );
               })}
             </div>
@@ -2188,10 +3082,15 @@ function App() {
           <section>
             <div className="section-top-row">
               <div>
-                <div className="eyebrow">APADRINHAMENTO CORPORATIVO</div>
-                <h1 className="hero-title" style={{ marginBottom: 6 }}>
-                  Alguém com poder de decisão <em>ao seu lado.</em>
-                </h1>
+                <TextoEditavelInline texto={textosSite.eyebrowApadrinhamento} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('eyebrowApadrinhamento', texto)} elemento="div" classe="eyebrow" />
+                <TextoEditavelInline
+                  texto={textosSite.tituloSecaoApadrinhamento}
+                  editavel={isAdmin && modoEdicaoAdmin}
+                  aoSalvar={(texto) => salvarTextoSite('tituloSecaoApadrinhamento', texto)}
+                  elemento="h1"
+                  classe="hero-title"
+                  style={{ marginBottom: 6 }}
+                />
               </div>
 
               {isAdmin && modoEdicaoAdmin && (
@@ -2256,7 +3155,58 @@ function App() {
               {todosProgramas.map((prog) => {
                 const inscrita = estaInscrita('programas', prog.id);
                 return (
-                  <article key={prog.id} className="program-card">
+                  <React.Fragment key={prog.id}>
+                  {conteudoEditandoAdmin?.tipo === 'programa' &&
+                    conteudoEditandoAdmin.item.id === prog.id && (
+                      <form
+                        className="panel-box form-stack"
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          salvarConteudoAdmin('programa', conteudoEditandoAdmin.item);
+                        }}
+                      >
+                        <div className="form-two-cols">
+                          <div className="form-field">
+                            <label>Programa</label>
+                            <input
+                              value={conteudoEditandoAdmin.item.titulo || ''}
+                              onChange={(e) => atualizarCampoAdmin('titulo', e.target.value)}
+                            />
+                          </div>
+                          <div className="form-field">
+                            <label>Empresa</label>
+                            <input
+                              value={conteudoEditandoAdmin.item.empresa || ''}
+                              onChange={(e) => atualizarCampoAdmin('empresa', e.target.value)}
+                            />
+                          </div>
+                        </div>
+                        <div className="form-two-cols">
+                          <div className="form-field">
+                            <label>Prazo</label>
+                            <input
+                              value={conteudoEditandoAdmin.item.prazo || ''}
+                              onChange={(e) => atualizarCampoAdmin('prazo', e.target.value)}
+                            />
+                          </div>
+                          <div className="form-field">
+                            <label>Descrição</label>
+                            <textarea
+                              rows={2}
+                              value={conteudoEditandoAdmin.item.descricao || ''}
+                              onChange={(e) => atualizarCampoAdmin('descricao', e.target.value)}
+                            />
+                          </div>
+                        </div>
+                        <div style={{ display: 'flex', gap: 8 }}>
+                          <button type="submit" className="btn-solid">Salvar alterações</button>
+                          <button type="button" className="btn-ghost" onClick={() => setConteudoEditandoAdmin(null)}>
+                            Cancelar
+                          </button>
+                        </div>
+                      </form>
+                    )}
+                  <article className="program-card">
                     <div>
                       <div className="feed-company">{prog.empresa}</div>
                       <h3 className="feed-title">{prog.titulo}</h3>
@@ -2275,6 +3225,22 @@ function App() {
                       <small style={{ color: 'var(--text-muted)' }}>
                         Até <strong>{prog.prazo}</strong>
                       </small>
+                      {isAdmin && modoEdicaoAdmin && (
+                        <button
+                          type="button"
+                          className="inline-copy-pencil"
+                          aria-label={`Editar programa ${prog.titulo}`}
+                          title="Editar programa"
+                          onClick={() =>
+                            setConteudoEditandoAdmin({ tipo: 'programa', item: { ...prog } })
+                          }
+                        >
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <path d="M12 20h9" />
+                            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z" />
+                          </svg>
+                        </button>
+                      )}
                       <button
                         type="button"
                         className={inscrita ? 'btn-applied' : 'btn-ghost'}
@@ -2284,6 +3250,7 @@ function App() {
                       </button>
                     </div>
                   </article>
+                  </React.Fragment>
                 );
               })}
             </div>
@@ -2309,9 +3276,9 @@ function App() {
                   <div className="profile-header-content">
                     <div className="profile-top-flex">
                       <div className="profile-avatar-large">
-                        {perfilVisitado.fotoPerfil ? (
+                        {obterFotoPerfil(perfilVisitado) ? (
                           <img
-                            src={perfilVisitado.fotoPerfil}
+                            src={obterFotoPerfil(perfilVisitado)}
                             alt={perfilVisitado.nomeCompleto}
                           />
                         ) : (
@@ -2320,7 +3287,7 @@ function App() {
                       </div>
 
                       <div style={{ display: 'flex', gap: 8 }}>
-                        {statusConexaoCom(perfilVisitado.id) === 'CONECTADA' && (
+                        {statusConexaoCom(perfilVisitado.idsConsolidados || [perfilVisitado.id]) === 'CONECTADA' && (
                           <button
                             type="button"
                             className="btn-ghost"
@@ -2337,15 +3304,15 @@ function App() {
                         <button
                           type="button"
                           className={
-                            statusConexaoCom(perfilVisitado.id) === 'CONECTADA'
+                            statusConexaoCom(perfilVisitado.idsConsolidados || [perfilVisitado.id]) === 'CONECTADA'
                               ? 'btn-applied'
                               : 'btn-solid'
                           }
                           onClick={() => handleSolicitarOuCancelarConexao(perfilVisitado)}
                         >
-                          {statusConexaoCom(perfilVisitado.id) === 'CONECTADA'
+                          {statusConexaoCom(perfilVisitado.idsConsolidados || [perfilVisitado.id]) === 'CONECTADA'
                             ? '✓ Conectada'
-                            : statusConexaoCom(perfilVisitado.id) === 'PENDENTE'
+                            : statusConexaoCom(perfilVisitado.idsConsolidados || [perfilVisitado.id]) === 'PENDENTE'
                             ? 'Solicitação enviada'
                             : '+ Conectar'}
                         </button>
@@ -2367,7 +3334,7 @@ function App() {
                       }}
                     >
                       {(perfilVisitado.conexoesBase || 15) +
-                        (statusConexaoCom(perfilVisitado.id) === 'CONECTADA' ? 1 : 0)}{' '}
+                        (statusConexaoCom(perfilVisitado.idsConsolidados || [perfilVisitado.id]) === 'CONECTADA' ? 1 : 0)}{' '}
                       conexões
                     </p>
 
@@ -2412,14 +3379,9 @@ function App() {
               </div>
             ) : (
               <>
-                <div className="eyebrow">COMUNIDADE ADACODE</div>
-                <h1 className="hero-title">
-                  Troca real entre <em>quem constrói a rede.</em>
-                </h1>
-                <p className="hero-subtitle">
-                  Compartilhe vivências reais, dicas de estudo, dúvidas de transição de carreira e
-                  conecte-se com outras mulheres da área.
-                </p>
+                <TextoEditavelInline texto={textosSite.eyebrowComunidade} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('eyebrowComunidade', texto)} elemento="div" classe="eyebrow" />
+                <TextoEditavelInline texto={textosSite.tituloSecaoComunidade} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('tituloSecaoComunidade', texto)} elemento="h1" classe="hero-title" />
+                <TextoEditavelInline texto={textosSite.subtituloComunidade} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('subtituloComunidade', texto)} elemento="p" classe="hero-subtitle" multiline />
 
                 <div className="community-layout">
                   <div>
@@ -2552,9 +3514,9 @@ function App() {
                         <article key={post.id} className="forum-post-card">
                           <div className="forum-post-header">
                             <div className="forum-author-row">
-                              {post.fotoAutora ? (
+                              {fotoDaAutora(post) ? (
                                 <img
-                                  src={post.fotoAutora}
+                                  src={fotoDaAutora(post)}
                                   alt={post.autora}
                                   className="member-avatar-sm"
                                 />
@@ -2582,20 +3544,84 @@ function App() {
                             </div>
 
                             {podeExcluirPost && (
-                              <button
-                                type="button"
-                                className="btn-danger-subtle"
-                                onClick={() => handleExcluirTopico(post.id)}
-                              >
-                                Excluir
-                              </button>
+                              <div style={{ display: 'flex', gap: 6 }}>
+                                {isAdmin && modoEdicaoAdmin && (
+                                  <button
+                                    type="button"
+                                    className="inline-copy-pencil"
+                                    aria-label="Editar publicação"
+                                    title="Editar publicação"
+                                    onClick={() =>
+                                      setEdicaoPostAdmin({
+                                        id: post.id,
+                                        titulo: post.titulo,
+                                        conteudo: post.conteudo,
+                                      })
+                                    }
+                                  >
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                      <path d="M12 20h9" />
+                                      <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z" />
+                                    </svg>
+                                  </button>
+                                )}
+                                <button
+                                  type="button"
+                                  className="btn-danger-subtle"
+                                  onClick={() => handleExcluirTopico(post.id)}
+                                >
+                                  Excluir
+                                </button>
+                              </div>
                             )}
                           </div>
 
-                          <h3 className="feed-title" style={{ fontSize: '1.12rem', marginTop: 8 }}>
-                            {post.titulo}
-                          </h3>
-                          <p className="feed-desc">{post.conteudo}</p>
+                          {edicaoPostAdmin?.id === post.id ? (
+                            <form
+                              className="form-stack"
+                              onSubmit={(e) => salvarEdicaoPostAdmin(e, post.id)}
+                            >
+                              <div className="form-field">
+                                <label>Título do post</label>
+                                <input
+                                  value={edicaoPostAdmin.titulo}
+                                  onChange={(e) =>
+                                    setEdicaoPostAdmin({ ...edicaoPostAdmin, titulo: e.target.value })
+                                  }
+                                />
+                              </div>
+                              <div className="form-field">
+                                <label>Texto do post</label>
+                                <textarea
+                                  rows={4}
+                                  value={edicaoPostAdmin.conteudo}
+                                  onChange={(e) =>
+                                    setEdicaoPostAdmin({
+                                      ...edicaoPostAdmin,
+                                      conteudo: e.target.value,
+                                    })
+                                  }
+                                />
+                              </div>
+                              <div style={{ display: 'flex', gap: 8 }}>
+                                <button type="submit" className="btn-solid">Salvar post</button>
+                                <button
+                                  type="button"
+                                  className="btn-ghost"
+                                  onClick={() => setEdicaoPostAdmin(null)}
+                                >
+                                  Cancelar
+                                </button>
+                              </div>
+                            </form>
+                          ) : (
+                            <>
+                              <h3 className="feed-title" style={{ fontSize: '1.12rem', marginTop: 8 }}>
+                                {post.titulo}
+                              </h3>
+                              <p className="feed-desc">{post.conteudo}</p>
+                            </>
+                          )}
 
                           <div className="forum-actions-bar">
                             <button
@@ -2735,7 +3761,7 @@ function App() {
                     <h3 style={{ marginTop: 0 }}>Conectar e conhecer</h3>
 
                     {todasMembras.map((membra) => {
-                      const status = statusConexaoCom(membra.id);
+                      const status = statusConexaoCom(membra.idsConsolidados || [membra.id]);
                       const totalConn =
                         (membra.conexoesBase || 15) + (status === 'CONECTADA' ? 1 : 0);
 
@@ -2745,12 +3771,16 @@ function App() {
                             style={{ display: 'flex', gap: 10, alignItems: 'center', cursor: 'pointer', flex: 1 }}
                             onClick={() => setPerfilVisitado(membra)}
                           >
-                            {membra.fotoPerfil && (
+                            {obterFotoPerfil(membra) ? (
                               <img
-                                src={membra.fotoPerfil}
+                                src={obterFotoPerfil(membra)}
                                 alt={membra.nomeCompleto}
                                 className="member-avatar-sm"
                               />
+                            ) : (
+                              <span className="user-avatar" style={{ width: 34, height: 34 }}>
+                                {(membra.nomeCompleto || 'A').charAt(0).toUpperCase()}
+                              </span>
                             )}
                             <div>
                               <strong style={{ fontSize: '0.88rem', display: 'block' }}>
@@ -2953,8 +3983,8 @@ function App() {
                 <div className="profile-top-flex">
                   <div className="avatar-wrapper-editable">
                     <div className="profile-avatar-large">
-                      {usuariaLogada.fotoPerfil ? (
-                        <img src={usuariaLogada.fotoPerfil} alt={usuariaLogada.nomeCompleto} />
+                      {obterFotoPerfil(usuariaLogada) ? (
+                        <img src={obterFotoPerfil(usuariaLogada)} alt={usuariaLogada.nomeCompleto} />
                       ) : (
                         (usuariaLogada.nomeCompleto || 'A').charAt(0).toUpperCase()
                       )}
@@ -3276,7 +4306,7 @@ function App() {
         )}
       </main>
 
-      {/* JANELA DE MENSAGENS: BUSCA POR NOME APENAS ENTRE CONEXÕES */}
+      {/* CAIXA DE ENTRADA E CONVERSAS */}
       {usuariaLogada && chatDockAberto && (
         <div className="floating-chat-dock">
           <div
@@ -3285,7 +4315,7 @@ function App() {
           >
             <strong style={{ fontSize: '0.86rem' }}>
               {conexaoSelecionadaChat
-                ? `Chat · ${conexaoSelecionadaChat.nomeCompleto}`
+                ? `Conversa · ${conexaoSelecionadaChat.nomeCompleto}`
                 : 'Mensagens (Conexões)'}
             </strong>
             <div style={{ display: 'flex', gap: 8 }}>
@@ -3317,52 +4347,112 @@ function App() {
               <div className="form-field">
                 <input
                   type="text"
-                  placeholder="Digite o nome de uma conexão..."
+                  placeholder="Buscar conversa..."
                   value={buscaConexaoNome}
                   onChange={(e) => setBuscaConexaoNome(e.target.value)}
                 />
               </div>
 
-              {buscaConexaoNome.trim().length > 0 && (
-                <div style={{ backgroundColor: 'var(--bg-surface)', borderRadius: 6, padding: 6 }}>
-                  {conexoesFiltradasPorNome.length === 0 ? (
-                    <small style={{ color: 'var(--text-muted)' }}>
-                      Nenhuma conexão encontrada com esse nome. Para falar com quem não é sua
-                      conexão, abra o perfil dela.
-                    </small>
-                  ) : (
-                    conexoesFiltradasPorNome.map((c) => (
-                      <button
-                        key={c.id}
-                        type="button"
-                        className="btn-edit-inline"
-                        style={{ width: '100%', textAlign: 'left', marginBottom: 4 }}
-                        onClick={() => {
-                          setConexaoSelecionadaChat(c);
-                          setBuscaConexaoNome('');
-                        }}
-                      >
-                        {c.nomeCompleto}
-                      </button>
-                    ))
-                  )}
-                </div>
-              )}
-
               {conexaoSelecionadaChat ? (
                 <>
+                  <div className="dm-thread-heading">
+                    <button
+                      type="button"
+                      className="btn-edit-inline"
+                      onClick={() => setConexaoSelecionadaChat(null)}
+                    >
+                      ← Conversas
+                    </button>
+                    <span className="user-avatar">
+                      {obterFotoPerfil(conexaoSelecionadaChat) ? (
+                        <img src={obterFotoPerfil(conexaoSelecionadaChat)} alt="" />
+                      ) : (
+                        (conexaoSelecionadaChat.nomeCompleto || 'A').charAt(0).toUpperCase()
+                      )}
+                    </span>
+                    <strong>{conexaoSelecionadaChat.nomeCompleto}</strong>
+                  </div>
                   <div className="dm-messages-area">
-                    {((dadosUsuaria.dms || {})[conexaoSelecionadaChat.id] || []).length === 0 ? (
+                    {mensagensDaConexao(conexaoSelecionadaChat).length === 0 ? (
                       <small style={{ color: 'var(--text-muted)' }}>
                         Envie uma mensagem para {conexaoSelecionadaChat.nomeCompleto}.
                       </small>
                     ) : (
-                      ((dadosUsuaria.dms || {})[conexaoSelecionadaChat.id] || []).map((m) => (
-                        <div key={m.id} className="dm-msg">
-                          <div>{m.texto}</div>
-                          <small style={{ fontSize: '0.68rem', opacity: 0.78 }}>{m.hora}</small>
-                        </div>
-                      ))
+                      mensagensDaConexao(conexaoSelecionadaChat).map((m, index) => {
+                        const idRemetente =
+                          m.remetenteId ||
+                          m.senderId ||
+                          m.autorId ||
+                          m.autoraId ||
+                          m.userId ||
+                          m.usuarioId ||
+                          m.remetente?.id ||
+                          m.sender?.id ||
+                          m.user?.id;
+                        const emailRemetente =
+                          m.remetenteEmail || m.senderEmail || m.remetente?.email || m.sender?.email;
+                        const minhaMensagem = idRemetente
+                          ? String(idRemetente) === String(usuariaLogada.id)
+                          : emailRemetente
+                          ? emailRemetente.toLowerCase() === usuariaLogada.email?.toLowerCase()
+                          : m.direcao !== 'recebida' && m.isOwn !== false;
+                        const nomeRemetente =
+                          m.remetenteNome ||
+                          m.senderName ||
+                          m.autora ||
+                          m.remetente?.nomeCompleto ||
+                          m.sender?.name ||
+                          (typeof m.remetente === 'string' ? m.remetente : '') ||
+                          (minhaMensagem
+                            ? usuariaLogada.nomeCompleto
+                            : conexaoSelecionadaChat.nomeCompleto);
+                        const fotoRemetente =
+                          m.remetenteFoto ||
+                          m.senderAvatar ||
+                          m.remetente?.fotoPerfil ||
+                          m.sender?.avatar ||
+                          (minhaMensagem
+                            ? obterFotoPerfil(usuariaLogada)
+                            : obterFotoPerfil(conexaoSelecionadaChat));
+                        const horaMensagem =
+                          m.hora ||
+                          (m.dataHora
+                            ? new Date(m.dataHora).toLocaleTimeString('pt-BR', {
+                                hour: '2-digit',
+                                minute: '2-digit',
+                              })
+                            : '');
+                        return (
+                          <div
+                            key={m.id || `${m.dataHora || ''}-${index}`}
+                            className={`dm-message-row ${minhaMensagem ? 'outgoing' : 'incoming'}`}
+                          >
+                            {!minhaMensagem && (
+                              <span className="dm-avatar">
+                                {fotoRemetente ? (
+                                  <img src={fotoRemetente} alt="" />
+                                ) : (
+                                  (nomeRemetente || 'A').charAt(0).toUpperCase()
+                                )}
+                              </span>
+                            )}
+                            <div className="dm-msg">
+                              <strong className="dm-sender-name">{nomeRemetente}</strong>
+                              <div>{m.texto}</div>
+                              <small>{horaMensagem}</small>
+                            </div>
+                            {minhaMensagem && (
+                              <span className="dm-avatar">
+                                {fotoRemetente ? (
+                                  <img src={fotoRemetente} alt="" />
+                                ) : (
+                                  (nomeRemetente || 'A').charAt(0).toUpperCase()
+                                )}
+                              </span>
+                            )}
+                          </div>
+                        );
+                      })
                     )}
                   </div>
 
@@ -3386,9 +4476,44 @@ function App() {
                   </form>
                 </>
               ) : (
-                <small style={{ color: 'var(--text-muted)' }}>
-                  Digite o nome de alguém que você tenha conexão para abrir a conversa.
-                </small>
+                <div className="dm-conversation-list">
+                  {conexoesFiltradasPorNome.length === 0 ? (
+                    <small style={{ color: 'var(--text-muted)' }}>
+                      {todasConexoesChat.length
+                        ? 'Nenhuma conversa corresponde à busca.'
+                        : 'Suas conversas aparecerão aqui quando você se conectar com alguém.'}
+                    </small>
+                  ) : (
+                    conexoesFiltradasPorNome.map((conexao) => {
+                      const mensagens = mensagensDaConexao(conexao);
+                      const ultimaMensagem = mensagens[mensagens.length - 1];
+                      return (
+                        <button
+                          key={conexao.id}
+                          type="button"
+                          className="dm-conversation-item"
+                          onClick={() => {
+                            setConexaoSelecionadaChat(conexao);
+                            setBuscaConexaoNome('');
+                          }}
+                        >
+                          <span className="dm-avatar dm-conversation-avatar">
+                            {obterFotoPerfil(conexao) ? (
+                              <img src={obterFotoPerfil(conexao)} alt="" />
+                            ) : (
+                              (conexao.nomeCompleto || 'A').charAt(0).toUpperCase()
+                            )}
+                          </span>
+                          <span className="dm-conversation-copy">
+                            <strong>{conexao.nomeCompleto}</strong>
+                            <small>{ultimaMensagem?.texto || 'Abrir conversa'}</small>
+                          </span>
+                          {ultimaMensagem?.hora && <small>{ultimaMensagem.hora}</small>}
+                        </button>
+                      );
+                    })
+                  )}
+                </div>
               )}
             </div>
           )}
@@ -3404,7 +4529,7 @@ function App() {
               <span className="brand-code">Code</span>
               <span className="brand-dot" aria-hidden="true" />
             </div>
-            <p className="footer-text">{textosSite.rodapeDescricao}</p>
+            <TextoEditavelInline texto={textosSite.rodapeDescricao} editavel={isAdmin && modoEdicaoAdmin} aoSalvar={(texto) => salvarTextoSite('rodapeDescricao', texto)} elemento="p" classe="footer-text" multiline />
           </div>
 
           <div className="footer-col">
