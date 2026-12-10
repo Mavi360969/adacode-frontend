@@ -551,7 +551,7 @@ function App() {
 
   // Imagem da Ada Lovelace
   const [imagemAda, setImagemAda] = useState(
-    () => lerStringSegura('adacode_img_ada')
+    () => lerStringSegura('adacode_img_ada', '/images/ada.jpg')
   );
   const inputImgAdaRef = useRef(null);
   const [layoutSite, setLayoutSite] = useState(() =>
